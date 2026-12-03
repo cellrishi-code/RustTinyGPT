@@ -1,0 +1,8 @@
+[package]
+name = "rust-tiny-gpt"
+version = "0.1.0"
+edition = "2021"
+description = "A complete GPT-style autoregressive Transformer language model implemented from scratch in pure Rust with zero external dependencies."
+license = "MIT"
+
+[dependencies]

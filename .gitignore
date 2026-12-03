@@ -1,0 +1,5 @@
+/target
+**/*.rs.bk
+checkpoints/*.bin
+checkpoints/*.ckpt
+logs/*.log.bak

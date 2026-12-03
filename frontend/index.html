@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RustTinyGPT — Pure Rust Autoregressive Transformer</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="top-header">
+      <div class="header-main">
+        <div class="brand-row">
+          <h1>RustTinyGPT</h1>
+          <span id="status-pill" class="status-pill status-loading">Connecting...</span>
+        </div>
+        <p class="subtitle">A small language model trained entirely from scratch in Rust.</p>
+      </div>
+      <div class="disclaimer-box">
+        Experimental character-level GPT trained on CPU from scratch (zero external crates or APIs) — not a production chatbot.
+      </div>
+    </header>
+
+    <main class="workspace-grid">
+      <aside class="sidebar">
+        <section class="panel">
+          <div class="panel-header">
+            <h2>Model Information</h2>
+          </div>
+          <dl class="meta-grid" id="model-info">
+            <div class="meta-item">
+              <dt>Architecture</dt>
+              <dd id="info-arch">—</dd>
+            </div>
+            <div class="meta-item">
+              <dt>Vocabulary Size</dt>
+              <dd id="info-vocab">—</dd>
+            </div>
+            <div class="meta-item">
+              <dt>Parameters</dt>
+              <dd id="info-params">—</dd>
+            </div>
+            <div class="meta-item">
+              <dt>Context Length</dt>
+              <dd id="info-ctx">—</dd>
+            </div>
+            <div class="meta-item meta-full">
+              <dt>Training Dataset</dt>
+              <dd id="info-dataset">—</dd>
+            </div>
+            <div class="meta-item">
+              <dt>Tokenizer</dt>
+              <dd id="info-tokenizer">—</dd>
+            </div>
+            <div class="meta-item">
+              <dt>Model Status</dt>
+              <dd id="info-status">—</dd>
+            </div>
+          </dl>
+        </section>
+
+        <section class="panel">
+          <div class="panel-header">
+            <h2>Generation Settings</h2>
+          </div>
+          <div class="controls-list">
+            <div class="control-row">
+              <div class="control-label">
+                <label for="temperature-input">Temperature</label>
+                <span id="temperature-value" class="mono-val">0.80</span>
+              </div>
+              <input id="temperature-input" type="range" min="0" max="2" step="0.05" value="0.8" />
+            </div>
+
+            <div class="control-row">
+              <div class="control-label">
+                <label for="max-tokens-input">Max Tokens</label>
+                <span id="max-tokens-value" class="mono-val">120</span>
+              </div>
+              <input id="max-tokens-input" type="range" min="16" max="400" step="8" value="120" />
+            </div>
+
+            <div class="control-row">
+              <div class="control-label">
+                <label for="top-k-input">Top-k (0 = off)</label>
+                <span id="top-k-value" class="mono-val">10</span>
+              </div>
+              <input id="top-k-input" type="range" min="0" max="65" step="1" value="10" />
+            </div>
+
+            <label class="checkbox-row">
+              <input id="greedy-input" type="checkbox" />
+              <span>Greedy decoding (deterministic argmax)</span>
+            </label>
+          </div>
+        </section>
+
+        <section class="panel">
+          <div class="panel-header">
+            <h2>Training Metrics</h2>
+            <span id="log-iters-badge" class="muted-badge">—</span>
+          </div>
+          <div class="loss-summary">
+            <div class="loss-stat">
+              <span class="loss-label">Train Loss</span>
+              <span id="latest-train-loss" class="loss-num train-color">—</span>
+            </div>
+            <div class="loss-stat">
+              <span class="loss-label">Val Loss</span>
+              <span id="latest-val-loss" class="loss-num val-color">—</span>
+            </div>
+          </div>
+          <div id="loss-chart-container" class="chart-box">
+            <div class="chart-empty">Loading training log...</div>
+          </div>
+        </section>
+      </aside>
+
+      <section class="chat-column panel">
+        <div class="panel-header chat-header">
+          <div>
+            <h2>Inference Playground</h2>
+            <p class="panel-desc">Enter a prompt prefix; the Rust Transformer completes it character-by-character.</p>
+          </div>
+          <button id="clear-btn" type="button" class="btn-secondary">Clear</button>
+        </div>
+
+        <div class="sample-prompts">
+          <span class="sample-label">Try:</span>
+          <button type="button" class="chip" data-prompt="First Citizen:&#10;">First Citizen:</button>
+          <button type="button" class="chip" data-prompt="The king was ">The king was</button>
+          <button type="button" class="chip" data-prompt="ROMEO:&#10;">ROMEO:</button>
+          <button type="button" class="chip" data-prompt="What is the ">What is the</button>
+        </div>
+
+        <div id="error-banner" class="error-banner hidden" role="alert"></div>
+
+        <div id="messages-area" class="messages-area">
+          <div class="empty-state">
+            Submit a prompt below to run autoregressive inference on the locally trained RustTinyGPT weights.
+          </div>
+        </div>
+
+        <form id="prompt-form" class="composer">
+          <textarea
+            id="prompt-input"
+            rows="3"
+            placeholder="Type a Shakespeare-style prompt prefix (e.g. 'First Citizen:\nBefore we proceed')..."
+          ></textarea>
+          <div class="composer-footer">
+            <span id="loading-indicator" class="loading-text hidden">Running forward passes in Rust...</span>
+            <button id="send-btn" type="submit" class="btn-primary">Generate</button>
+          </div>
+        </form>
+      </section>
+    </main>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>

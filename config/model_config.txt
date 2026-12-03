@@ -1,0 +1,24 @@
+# RustTinyGPT Configuration
+model_name=RustTinyGPT-Small
+context_length=64
+embed_dim=64
+num_layers=2
+num_heads=2
+ffn_dim=128
+batch_size=16
+max_iters=1500
+eval_interval=100
+eval_iters=20
+learning_rate=0.003
+min_learning_rate=0.0003
+grad_clip=1.0
+seed=42
+train_path=data/train.txt
+val_path=data/val.txt
+checkpoint_dir=checkpoints
+model_path=checkpoints/rust_tiny_gpt.bin
+vocab_path=checkpoints/vocab.txt
+log_path=logs/training.log
+val_split_ratio=0.1
+dataset_name=Tiny Shakespeare (karpathy/char-rnn)
+dataset_url=https://raw.githubusercontent.com/karpathy/char-rnn/master/data/tinyshakespeare/input.txt
