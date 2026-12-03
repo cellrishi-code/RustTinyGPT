@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # RustTinyGPT
 
 **RustTinyGPT** is a complete, educational GPT-style autoregressive Transformer language model, training engine, inference engine, binary checkpoint serializer, HTTP server, and web UI implemented **entirely from scratch in pure Rust** using **zero external crates or dependencies**.
@@ -254,3 +255,6 @@ Edit `config/model_config.txt`:
 - **Character-level tokenization**: Character tokens have shorter semantic span per context window than BPE subword tokens.
 - **CPU-only `f32` loops**: Matrix multiplications use scalar Rust loops without SIMD intrinsics or GPU acceleration; keeping `context_length <= 128` and `embed_dim <= 128` keeps CPU training fast.
 - **Single-model inference**: The HTTP server loads one immutable checkpoint into memory at startup.
+=======
+# RustTinyGPT
+>>>>>>> 9f2400fbcc1d0e310735669f91557c3ac9191907
