@@ -1,4 +1,4 @@
-<<<<<<< HEAD
+
 # RustTinyGPT
 
 **RustTinyGPT** is a complete, educational GPT-style autoregressive Transformer language model, training engine, inference engine, binary checkpoint serializer, HTTP server, and web UI implemented **entirely from scratch in pure Rust** using **zero external crates or dependencies**.
